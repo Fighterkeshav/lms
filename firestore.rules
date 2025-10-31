@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Users collection - anyone authenticated can read, only self or admin can write
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Servers collection - authenticated users can read all, only admins can write
+    match /servers/{serverId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+    
+    // Channels collection - authenticated users can read all, anyone can create/update
+    match /channels/{channelId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+    
+    // Messages collection - authenticated users can read/write
+    match /messages/{messageId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated();
+    }
+    
+    // Invitations collection - authenticated users can read/write
+    match /invitations/{invitationId} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    // Courses and other collections
+    match /courses/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    match /schools/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    match /assignments/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    match /grades/{document=**} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

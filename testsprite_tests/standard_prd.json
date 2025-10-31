@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "project": "Flutter LMS Chat System Enhancement",
+    "date": "2025-10-29",
+    "prepared_by": "Software Development Manager"
+  },
+  "product_overview": "This project enhances the existing Flutter-based Learning Management System (LMS) by integrating a fully featured Discord-style chat system tailored for educational environments. It provides real-time messaging, community (server) and channel management, user roles with fine-grained permissions, and seamless navigation across roles (Admin, Teacher, Student). The chat system is integrated into the dashboards and supports advanced features such as member management, emoji reactions, file uploads, message editing, and robust Firebase Firestore data persistence.",
+  "core_goals": [
+    "Enable real-time, secure, and moderated communication within the LMS using a Discord-style chat interface.",
+    "Ensure robust role-based access control including admins, teachers (moderators), privileged members, and students.",
+    "Provide comprehensive server, channel, and member management tools accessible to admins.",
+    "Enhance user experience with intuitive UI components for chat including collapsible channel lists, emoji picker, and file upload dialogs.",
+    "Guarantee data persistence and synchronization via Firebase Firestore with proper security rules and indexes.",
+    "Resolve previous navigation and context-related bugs to improve app stability and user navigation flow.",
+    "Integrate chat access consistently across all user dashboards with safe back navigation."
+  ],
+  "key_features": [
+    "Real-time chat with servers, multiple channel types (text, announcement, study, project, social).",
+    "Role-based access control: Admins, Moderators (Teachers - hidden from students), Privileged Members, and Students.",
+    "User-friendly member management with search by name/email and add/remove capabilities.",
+    "Channel and server management including creation, editing, deletion, and settings adjustments.",
+    "Message management including sending, editing, deleting messages, and adding emoji reactions.",
+    "File upload UI supporting images, documents, and camera capture with compression and validation.",
+    "Collapsible channel list with smooth animated toggle button for better screen space usage.",
+    "Admin panel integrated into the chat with statistics and quick access menus, including on smaller screens via floating action button and bottom sheets.",
+    "Navigation enhancements with a NavigationHelper to avoid black screens on back navigation and role-aware routing to dashboards.",
+    "Firestore data persistence with deployed indexes and security rules ensuring channel and message data are stable and secure.",
+    "Comprehensive error handling, loading states, and user feedback for successful actions or errors."
+  ],
+  "user_flow_summary": [
+    "User signs in via email/password or Google Sign-In and lands in their dashboard (Admin/Teacher/Student).",
+    "User accesses Chat via bottom navigation bar on any dashboard.",
+    "Admin selects a server from server list sidebar, views channels, and selects a channel to chat.",
+    "Admin opens Admin Panel to create new servers or channels, adjust settings, and manage members.",
+    "Admin uses the member management dialog to search users by name or email, adds members, which automatically adds them to all channels in the server.",
+    "Students enter chat rooms, send messages, react with emojis, and upload files via the interface.",
+    "Users utilize the collapsible channel list toggle button to maximize chat viewing area.",
+    "Back navigation from chat or any page uses NavigationHelper to route user to their role-appropriate dashboard without black screens.",
+    "When a member is added to a server, they are automatically added to all existing channels for immediate access.",
+    "Creating a new channel adds all server members by default to that channel, ensuring seamless access."
+  ],
+  "validation_criteria": [
+    "User authentication supports email/password and Google Sign-In with role-based access control verified.",
+    "Member search returns relevant users by name or email and supports adding without errors.",
+    "Members added to servers are automatically added to all channels, verified by visible channels after login.",
+    "Back navigation from all pages successfully routes to correct dashboards and never results in black screens.",
+    "Firestore indexes for channels loading queries are deployed and verified via console with no index errors.",
+    "File upload UI supports image/document selection and compression without crashes.",
+    "Emoji picker and reactions work correctly with real-time updates.",
+    "Chat messages can be sent, edited, deleted, and reactions can be toggled by users with appropriate permissions.",
+    "Admin panel menus and dialogs open without context errors and reflect current server and channel settings.",
+    "Collapsible channel list toggles smoothly and chat view expands/collapses accordingly.",
+    "All modified pages compile without errors and navigation works irrespective of navigation path (deep links, direct URL).",
+    "Proper Firestore security rules are enforced to avoid permission-denied errors during chat operations.",
+    "UI responsiveness adapts correctly to screen sizes including admin panel visibility and bottom sheet menu on smaller screens."
+  ],
+  "code_summary": {
+    "tech_stack": [
+      "Dart",
+      "Flutter",
+      "Firebase (Firestore, Auth, Storage, Messaging, Analytics)",
+      "BLoC (State Management)",
+      "Clean Architecture",
+      "go_router (Navigation)"
+    ],
+    "features": [
+      {
+        "name": "Authentication",
+        "description": "User authentication with email/password and Google Sign-In, role-based access control (Admin, Teacher, Student)",
+        "files": [
+          "lib/features/auth/data/datasources",
+          "lib/features/auth/data/models",
+          "lib/features/auth/data/repositories",
+          "lib/features/auth/domain/entities",
+          "lib/features/auth/domain/repositories",
+          "lib/features/auth/domain/usecases",
+          "lib/features/auth/presentation/bloc",
+          "lib/features/auth/presentation/pages"
+        ]
+      },
+      {
+        "name": "Chat System",
+        "description": "Real-time chat with servers, channels, direct messages, file uploads, emoji reactions, message editing and deletion",
+        "files": [
+          "lib/features/chat/data/models",
+          "lib/features/chat/data/repositories",
+          "lib/features/chat/domain/entities",
+          "lib/features/chat/domain/repositories",
+          "lib/features/chat/presentation/bloc",
+          "lib/features/chat/presentation/pages",
+          "lib/features/chat/presentation/widgets/channel_list.dart",
+          "lib/features/chat/presentation/widgets/message_bubble.dart",
+          "lib/features/chat/presentation/widgets/message_input.dart",
+          "lib/features/chat/presentation/widgets/emoji_picker_widget.dart",
+          "lib/features/chat/presentation/widgets/file_upload_dialog.dart",
+          "lib/features/chat/presentation/widgets/debug_chat_button.dart"
+        ]
+      },
+      {
+        "name": "Course Management",
+        "description": "Create, view, and manage courses with modules and lessons, course enrollment",
+        "files": [
+          "lib/features/courses/data/datasources",
+          "lib/features/courses/data/models",
+          "lib/features/courses/data/repositories",
+          "lib/features/courses/domain/entities",
+          "lib/features/courses/domain/repositories",
+          "lib/features/courses/domain/usecases",
+          "lib/features/courses/presentation/bloc",
+          "lib/features/courses/presentation/pages/course_list_page.dart",
+          "lib/features/courses/presentation/pages/course_detail_page.dart",
+          "lib/features/courses/presentation/pages/create_course_page.dart",
+          "lib/features/courses/presentation/widgets/course_card.dart"
+        ]
+      },
+      {
+        "name": "Learning Experience",
+        "description": "Lesson viewer for students to consume course content",
+        "files": [
+          "lib/features/learning/presentation/pages/lesson_viewer_page.dart"
+        ]
+      },
+      {
+        "name": "Admin Dashboard",
+        "description": "Administrative dashboard with statistics, user management, and system overview",
+        "files": [
+          "lib/features/school/presentation/pages/admin_dashboard_page.dart"
+        ]
+      },
+      {
+        "name": "Teacher Dashboard",
+        "description": "Teacher dashboard with schedule, pending tasks, and quick actions",
+        "files": [
+          "lib/features/school/presentation/pages/teacher_dashboard_page.dart"
+        ]
+      },
+      {
+        "name": "Student Dashboard",
+        "description": "Student dashboard with classes, assignments, and grades overview",
+        "files": [
+          "lib/features/school/presentation/pages/student_dashboard_page.dart"
+        ]
+      },
+      {
+        "name": "Class Management",
+        "description": "Manage classes, view class lists, and class details",
+        "files": [
+          "lib/features/school/presentation/pages/classes_page.dart",
+          "lib/features/school/presentation/pages/class_management_page.dart",
+          "lib/features/school/presentation/pages/student_classes_page.dart"
+        ]
+      },
+      {
+        "name": "Student Management",
+        "description": "View and manage student profiles, student lists",
+        "files": [
+          "lib/features/school/presentation/pages/students_page.dart",
+          "lib/features/school/presentation/pages/student_management_page.dart"
+        ]
+      },
+      {
+        "name": "Teacher Management",
+        "description": "View and manage teacher profiles, teacher lists",
+        "files": [
+          "lib/features/school/presentation/pages/teachers_page.dart",
+          "lib/features/school/presentation/pages/teacher_management_page.dart"
+        ]
+      },
+      {
+        "name": "Subject Management",
+        "description": "Manage subjects and subject details",
+        "files": [
+          "lib/features/school/presentation/pages/subjects_page.dart",
+          "lib/features/school/presentation/pages/subject_management_page.dart"
+        ]
+      },
+      {
+        "name": "Attendance Tracking",
+        "description": "Track and manage student attendance",
+        "files": [
+          "lib/features/school/presentation/pages/attendance_page.dart",
+          "lib/features/school/presentation/pages/attendance_management_page.dart"
+        ]
+      },
+      {
+        "name": "Grade Management",
+        "description": "View and manage student grades",
+        "files": [
+          "lib/features/school/presentation/pages/grades_page.dart",
+          "lib/features/school/presentation/pages/grade_management_page.dart",
+          "lib/features/school/presentation/pages/student_grades_page.dart"
+        ]
+      },
+      {
+        "name": "Assignment Management",
+        "description": "Create, submit, and grade assignments",
+        "files": [
+          "lib/features/school/presentation/pages/student_assignments_page.dart"
+        ]
+      },
+      {
+        "name": "Timetable Management",
+        "description": "View and manage class schedules and timetables",
+        "files": [
+          "lib/features/school/presentation/pages/timetable_page.dart",
+          "lib/features/school/presentation/pages/timetable_management_page.dart"
+        ]
+      },
+      {
+        "name": "Calendar Management",
+        "description": "Manage school calendar and events",
+        "files": [
+          "lib/features/school/presentation/pages/calendar_management_page.dart"
+        ]
+      },
+      {
+        "name": "Reports",
+        "description": "Generate and view various reports",
+        "files": [
+          "lib/features/school/presentation/pages/reports_page.dart"
+        ]
+      },
+      {
+        "name": "User Profile",
+        "description": "View and edit user profile information",
+        "files": [
+          "lib/features/school/presentation/pages/profile_page.dart"
+        ]
+      },
+      {
+        "name": "Settings",
+        "description": "App settings and preferences",
+        "files": [
+          "lib/features/school/presentation/pages/settings_page.dart"
+        ]
+      },
+      {
+        "name": "Core Services",
+        "description": "Firebase services, navigation, theming, and utilities",
+        "files": [
+          "lib/core/di",
+          "lib/core/routing",
+          "lib/core/services",
+          "lib/core/theme",
+          "lib/core/utils",
+          "lib/core/widgets"
+        ]
+      }
+    ]
+  }
+}

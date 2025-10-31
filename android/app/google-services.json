@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "438758700737",
+    "firebase_url": "https://dataverse-ace3f-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "dataverse-ace3f",
+    "storage_bucket": "dataverse-ace3f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438758700737:android:2e798d271b748573fdc640",
+        "android_client_info": {
+          "package_name": "com.example.lms"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "438758700737-eod7kf6tvjc483ralnado7ed0vp4ucau.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.lms",
+            "certificate_hash": "9c969d47e3d9eb3b57eccfb38c1617c36d2803ca"
+          }
+        },
+        {
+          "client_id": "438758700737-0tiiqi0r6fkmjavj0h0krmnj22okrask.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2uBDIzs9vx1v9cC9O6ytdxeUY0YyEfJI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "438758700737-0tiiqi0r6fkmjavj0h0krmnj22okrask.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "438758700737-b8rcfstvk594f3ta4g2mcijtu69h61jn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.lms"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

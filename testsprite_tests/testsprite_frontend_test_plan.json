@@ -1,0 +1,614 @@
+[
+  {
+    "id": "TC001",
+    "title": "User Authentication - Email/Password Success",
+    "description": "Verify that users can sign in successfully using valid email and password credentials and are routed to the correct dashboard based on their role.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Input a valid email and password for an existing user."
+      },
+      {
+        "type": "action",
+        "description": "Click the login button."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that login is successful and the user is redirected to their role-appropriate dashboard (Admin, Teacher, or Student)."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "User Authentication - Email/Password Failure",
+    "description": "Verify that authentication fails with incorrect email or password and appropriate error messages are shown.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Input an invalid email or incorrect password."
+      },
+      {
+        "type": "action",
+        "description": "Click the login button."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login fails with an error message indicating invalid credentials."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user remains on login page and no dashboard is loaded."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "User Authentication - Google Sign-In Success",
+    "description": "Verify users can sign in successfully using Google Sign-In and are routed to the correct dashboard.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Select Google Sign-In option."
+      },
+      {
+        "type": "action",
+        "description": "Complete Google Sign-In authentication flow successfully."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the user is routed to the appropriate dashboard per their role."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Access Chat From Dashboards",
+    "description": "Verify that the chat system is accessible via the bottom navigation bar from Admin, Teacher, and Student dashboards.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin and navigate to dashboard."
+      },
+      {
+        "type": "action",
+        "description": "Click the chat icon in the bottom navigation bar."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify chat page loads with correct Admin access."
+      },
+      {
+        "type": "action",
+        "description": "Repeat above steps for Teacher and Student users."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify chat loads correctly with role-specific views."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Admin - Server Creation",
+    "description": "Verify Admin can create a new server via Admin Panel and that it appears in server list.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin."
+      },
+      {
+        "type": "action",
+        "description": "Access Admin Panel from chat interface."
+      },
+      {
+        "type": "action",
+        "description": "Select option to create a new server."
+      },
+      {
+        "type": "action",
+        "description": "Input valid server name and settings, then submit."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new server appears in the server list sidebar."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Admin - Channel Management (Create, Edit, Delete)",
+    "description": "Verify Admin can create, edit, and delete channels within a server and changes reflect correctly.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin and select a server."
+      },
+      {
+        "type": "action",
+        "description": "Open the Admin Panel and create a new channel with required details."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify new channel appears in the channel list with correct settings."
+      },
+      {
+        "type": "action",
+        "description": "Edit the channel's name and settings."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the channel updates correctly in the UI and backend."
+      },
+      {
+        "type": "action",
+        "description": "Delete the channel."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the channel is removed from channel list and data is deleted in Firestore."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Member Search and Management",
+    "description": "Verify Admin can search members by name or email, add or remove members to servers successfully.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin and open a server."
+      },
+      {
+        "type": "action",
+        "description": "Open member management dialog."
+      },
+      {
+        "type": "action",
+        "description": "Search for users by full name, partial name, and email."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the search results match query terms accurately."
+      },
+      {
+        "type": "action",
+        "description": "Add a user to the server."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is added to all channels automatically and visible in member list."
+      },
+      {
+        "type": "action",
+        "description": "Remove a member from the server."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the member is removed from the server and all channels."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Role-Based Access Control Enforcement",
+    "description": "Verify that permissions are correctly enforced: Admins have full control, Teachers have moderator rights, Students have restricted access.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin and verify access to server/channel management and member management."
+      },
+      {
+        "type": "assertion",
+        "description": "Admin should have full access to all management features."
+      },
+      {
+        "type": "action",
+        "description": "Login as Teacher and verify access to moderation features but not server creation or deletion."
+      },
+      {
+        "type": "assertion",
+        "description": "Teacher should see moderator features but not full admin controls."
+      },
+      {
+        "type": "action",
+        "description": "Login as Student and verify access restricted to message sending, reacting, and file uploads only in allowed channels."
+      },
+      {
+        "type": "assertion",
+        "description": "Students cannot access management features or hidden moderator roles."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Real-Time Messaging - Send, Edit, Delete Messages",
+    "description": "Verify users can send messages successfully, edit them within allowed time, and delete messages where permitted, with real-time updates in all clients.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Teacher, join a channel."
+      },
+      {
+        "type": "action",
+        "description": "Send a text message."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify message appears immediately in chat and is stored in Firestore."
+      },
+      {
+        "type": "action",
+        "description": "Edit the sent message."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify message updates in real-time in all clients."
+      },
+      {
+        "type": "action",
+        "description": "Delete the edited message."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the message is removed from chat and Firestore."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Emoji Reactions on Messages",
+    "description": "Verify that users can add and remove emoji reactions to messages and that updates propagate in real-time.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Student and open a channel with existing messages."
+      },
+      {
+        "type": "action",
+        "description": "Click on emoji picker and select an emoji reaction for a message."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the emoji reaction is displayed on the message and updated in Firestore."
+      },
+      {
+        "type": "action",
+        "description": "Remove the emoji reaction."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the reaction count decreases and is reflected in all clients."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "File Upload UI - Image and Document Upload with Compression and Validation",
+    "description": "Verify users can upload images and documents; uploads compress images, validate file types and sizes, and handle errors gracefully.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as any user and open a chat channel."
+      },
+      {
+        "type": "action",
+        "description": "Open file upload dialog and select a valid image file."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify image is compressed, uploaded, and displayed with message."
+      },
+      {
+        "type": "action",
+        "description": "Repeat upload with a valid document file."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify document upload success and display."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to upload an invalid file type."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify error message is shown and upload is prevented."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to upload a file larger than the allowed size."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify error handling and rejection of upload."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Collapsible Channel List Toggle",
+    "description": "Verify the channel list can be smoothly collapsed and expanded with animated toggle button, adjusting chat view area correctly.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to a server with multiple channels."
+      },
+      {
+        "type": "action",
+        "description": "Click the channel list toggle button to collapse the list."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify channel list collapses with smooth animation and chat view expands."
+      },
+      {
+        "type": "action",
+        "description": "Click the toggle button again to expand the channel list."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify channel list expands with animation and chat view shrinks accordingly."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Back Navigation with NavigationHelper",
+    "description": "Verify back navigation from chat and other pages uses NavigationHelper to route users correctly to their role-specific dashboards without black screens.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin, navigate to chat, then press back."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify user is routed back to Admin dashboard with no black screens."
+      },
+      {
+        "type": "action",
+        "description": "Perform similar back navigation as Teacher and Student users."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify each user returns to their respective dashboard smoothly without UI glitches."
+      },
+      {
+        "type": "action",
+        "description": "Test back navigation after deep linking directly to a chat channel."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no black screens and proper dashboard routing."
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Firestore Data Persistence and Security Rules",
+    "description": "Verify that chat data such as servers, channels, messages, reactions, and members persist correctly in Firestore with enforced security rules to prevent unauthorized access.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform chat actions (create server, add channels, send messages) as authorized roles."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all data is stored correctly and accessible only to authorized users."
+      },
+      {
+        "type": "action",
+        "description": "Attempt unauthorized operations such as student trying to delete a server or add channels."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify Firestore security rules block the unauthorized operations with permission-denied errors."
+      },
+      {
+        "type": "action",
+        "description": "Verify Firestore console reports no index errors during channel/message queries."
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "UI Responsiveness and Accessibility on Various Screen Sizes",
+    "description": "Verify UI adapts correctly across different screen sizes including visibility of admin panel on small screens via floating action button and bottom sheet menu; all chat UI components remain functional.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Resize app window or use devices/emulators with varying screen sizes."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify admin panel accessibility and menus correctly appear as floating buttons or bottom sheets on small screens."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify chat components (message input, emoji picker, file upload dialogs) render correctly and remain usable."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no UI clipping, overlapping, or broken scrolls occur."
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Member Auto-Addition to Channels on Server Join",
+    "description": "Verify that when a user is added to a server, they are automatically added to all existing channels in that server and can access them immediately.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin and create a new server with multiple channels."
+      },
+      {
+        "type": "action",
+        "description": "Add a new member to the server."
+      },
+      {
+        "type": "action",
+        "description": "Login as the added member on a different device or session."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user sees all channels of the server without delay or additional manual joins."
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Creating New Channel Adds All Server Members",
+    "description": "Verify that when a new channel is created within a server, all current server members are added to the channel by default.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as Admin and open existing server with multiple members."
+      },
+      {
+        "type": "action",
+        "description": "Create a new channel in the server."
+      },
+      {
+        "type": "action",
+        "description": "Login as different members and check channel access."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all server members have immediate access to the new channel."
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Error Handling and User Feedback for Failed Actions",
+    "description": "Verify that the system properly displays error messages and loading indicators for network failures, invalid inputs, and permission denials.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate network failure during message send."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify appropriate error message is shown and user can retry."
+      },
+      {
+        "type": "action",
+        "description": "Attempt to create a channel with invalid or empty name."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation error messages appear and creation is blocked."
+      },
+      {
+        "type": "action",
+        "description": "Attempt unauthorized action such as student deleting a message."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify permission denied error appears without app crash."
+      },
+      {
+        "type": "action",
+        "description": "Verify loading spinners appear during server or channel loading operations."
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Navigation Does Not Cause Black Screens",
+    "description": "Test various navigation flows and deep links for chat and dashboards to confirm no black screens or blank pages appear during or after navigation.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate from dashboard to chat, then to Admin Panel, back to chat, and dashboard."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no black screens appear and transitions are smooth."
+      },
+      {
+        "type": "action",
+        "description": "Load deep links directly to specific chat channels or messages."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify UI renders correctly with proper context and no black screens occur."
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Message Reaction Toggle Permissions",
+    "description": "Verify that only authorized users can toggle emoji reactions (add or remove) on messages and reactions update in real-time.",
+    "category": "security",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Log in as a Student and attempt to add and remove emoji reactions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify reactions are successfully toggled and reflected instantly."
+      },
+      {
+        "type": "action",
+        "description": "Log in as a user without permissions and attempt to toggle reactions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify toggling is blocked and an error or disabled UI is shown."
+      }
+    ]
+  }
+]

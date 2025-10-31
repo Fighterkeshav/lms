@@ -1,0 +1,194 @@
+{
+  "tech_stack": [
+    "Dart",
+    "Flutter",
+    "Firebase (Firestore, Auth, Storage, Messaging, Analytics)",
+    "BLoC (State Management)",
+    "Clean Architecture",
+    "go_router (Navigation)"
+  ],
+  "features": [
+    {
+      "name": "Authentication",
+      "description": "User authentication with email/password and Google Sign-In, role-based access control (Admin, Teacher, Student)",
+      "files": [
+        "lib/features/auth/data/datasources",
+        "lib/features/auth/data/models",
+        "lib/features/auth/data/repositories",
+        "lib/features/auth/domain/entities",
+        "lib/features/auth/domain/repositories",
+        "lib/features/auth/domain/usecases",
+        "lib/features/auth/presentation/bloc",
+        "lib/features/auth/presentation/pages"
+      ]
+    },
+    {
+      "name": "Chat System",
+      "description": "Real-time chat with servers, channels, direct messages, file uploads, emoji reactions, message editing and deletion",
+      "files": [
+        "lib/features/chat/data/models",
+        "lib/features/chat/data/repositories",
+        "lib/features/chat/domain/entities",
+        "lib/features/chat/domain/repositories",
+        "lib/features/chat/presentation/bloc",
+        "lib/features/chat/presentation/pages",
+        "lib/features/chat/presentation/widgets/channel_list.dart",
+        "lib/features/chat/presentation/widgets/message_bubble.dart",
+        "lib/features/chat/presentation/widgets/message_input.dart",
+        "lib/features/chat/presentation/widgets/emoji_picker_widget.dart",
+        "lib/features/chat/presentation/widgets/file_upload_dialog.dart",
+        "lib/features/chat/presentation/widgets/debug_chat_button.dart"
+      ]
+    },
+    {
+      "name": "Course Management",
+      "description": "Create, view, and manage courses with modules and lessons, course enrollment",
+      "files": [
+        "lib/features/courses/data/datasources",
+        "lib/features/courses/data/models",
+        "lib/features/courses/data/repositories",
+        "lib/features/courses/domain/entities",
+        "lib/features/courses/domain/repositories",
+        "lib/features/courses/domain/usecases",
+        "lib/features/courses/presentation/bloc",
+        "lib/features/courses/presentation/pages/course_list_page.dart",
+        "lib/features/courses/presentation/pages/course_detail_page.dart",
+        "lib/features/courses/presentation/pages/create_course_page.dart",
+        "lib/features/courses/presentation/widgets/course_card.dart"
+      ]
+    },
+    {
+      "name": "Learning Experience",
+      "description": "Lesson viewer for students to consume course content",
+      "files": [
+        "lib/features/learning/presentation/pages/lesson_viewer_page.dart"
+      ]
+    },
+    {
+      "name": "Admin Dashboard",
+      "description": "Administrative dashboard with statistics, user management, and system overview",
+      "files": [
+        "lib/features/school/presentation/pages/admin_dashboard_page.dart"
+      ]
+    },
+    {
+      "name": "Teacher Dashboard",
+      "description": "Teacher dashboard with schedule, pending tasks, and quick actions",
+      "files": [
+        "lib/features/school/presentation/pages/teacher_dashboard_page.dart"
+      ]
+    },
+    {
+      "name": "Student Dashboard",
+      "description": "Student dashboard with classes, assignments, and grades overview",
+      "files": [
+        "lib/features/school/presentation/pages/student_dashboard_page.dart"
+      ]
+    },
+    {
+      "name": "Class Management",
+      "description": "Manage classes, view class lists, and class details",
+      "files": [
+        "lib/features/school/presentation/pages/classes_page.dart",
+        "lib/features/school/presentation/pages/class_management_page.dart",
+        "lib/features/school/presentation/pages/student_classes_page.dart"
+      ]
+    },
+    {
+      "name": "Student Management",
+      "description": "View and manage student profiles, student lists",
+      "files": [
+        "lib/features/school/presentation/pages/students_page.dart",
+        "lib/features/school/presentation/pages/student_management_page.dart"
+      ]
+    },
+    {
+      "name": "Teacher Management",
+      "description": "View and manage teacher profiles, teacher lists",
+      "files": [
+        "lib/features/school/presentation/pages/teachers_page.dart",
+        "lib/features/school/presentation/pages/teacher_management_page.dart"
+      ]
+    },
+    {
+      "name": "Subject Management",
+      "description": "Manage subjects and subject details",
+      "files": [
+        "lib/features/school/presentation/pages/subjects_page.dart",
+        "lib/features/school/presentation/pages/subject_management_page.dart"
+      ]
+    },
+    {
+      "name": "Attendance Tracking",
+      "description": "Track and manage student attendance",
+      "files": [
+        "lib/features/school/presentation/pages/attendance_page.dart",
+        "lib/features/school/presentation/pages/attendance_management_page.dart"
+      ]
+    },
+    {
+      "name": "Grade Management",
+      "description": "View and manage student grades",
+      "files": [
+        "lib/features/school/presentation/pages/grades_page.dart",
+        "lib/features/school/presentation/pages/grade_management_page.dart",
+        "lib/features/school/presentation/pages/student_grades_page.dart"
+      ]
+    },
+    {
+      "name": "Assignment Management",
+      "description": "Create, submit, and grade assignments",
+      "files": [
+        "lib/features/school/presentation/pages/student_assignments_page.dart"
+      ]
+    },
+    {
+      "name": "Timetable Management",
+      "description": "View and manage class schedules and timetables",
+      "files": [
+        "lib/features/school/presentation/pages/timetable_page.dart",
+        "lib/features/school/presentation/pages/timetable_management_page.dart"
+      ]
+    },
+    {
+      "name": "Calendar Management",
+      "description": "Manage school calendar and events",
+      "files": [
+        "lib/features/school/presentation/pages/calendar_management_page.dart"
+      ]
+    },
+    {
+      "name": "Reports",
+      "description": "Generate and view various reports",
+      "files": [
+        "lib/features/school/presentation/pages/reports_page.dart"
+      ]
+    },
+    {
+      "name": "User Profile",
+      "description": "View and edit user profile information",
+      "files": [
+        "lib/features/school/presentation/pages/profile_page.dart"
+      ]
+    },
+    {
+      "name": "Settings",
+      "description": "App settings and preferences",
+      "files": [
+        "lib/features/school/presentation/pages/settings_page.dart"
+      ]
+    },
+    {
+      "name": "Core Services",
+      "description": "Firebase services, navigation, theming, and utilities",
+      "files": [
+        "lib/core/di",
+        "lib/core/routing",
+        "lib/core/services",
+        "lib/core/theme",
+        "lib/core/utils",
+        "lib/core/widgets"
+      ]
+    }
+  ]
+}
